@@ -1,0 +1,495 @@
+/* =============================================================
+   app/globals.css: la apariencia de EcoEnergetic (la de la EA2)
+   QUE hace: los mismos colores, la fuente y las cajas de la
+   Evidencia 2, ahora para el proyecto de React.
+   PARA QUE: que la tienda se vea igual. layout.js lo importa, asi
+   que aplica a las 3 paginas.
+   ============================================================= */
+
+/* Google Fonts: la fuente Rubik en 3 grosores. @import debe ir de primero */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap");
+
+/* --- VARIABLES CSS: la paleta de la tienda (la de la EA2) --- */
+:root {
+    --azul: #12355B;
+    /* azul noche: encabezado, titulos y botones */
+    --naranja: #F26A1B;
+    /* naranja sol: acentos y pagina actual */
+    --crema: #FFF7EC;
+    /* crema: el fondo */
+    --tinta: #1D2A35;
+    /* casi negro: el texto */
+    --celeste: #D8E6F0;
+    /* celeste: bordes y etiquetas */
+    --verde: #0B7A6B;
+    /* verde: las cifras de ahorro y los mensajes de exito */
+    --rojo: #B3261E;
+    /* rojo: los mensajes de error */
+    --radio: 14px;
+    /* esquinas redondeadas */
+    --sombra: 0 6px 16px rgba(18, 53, 91, 0.14);
+    /* sombra azulada suave */
+}
+
+/* box-sizing: el ancho de cada caja incluye su relleno y su borde */
+* {
+    box-sizing: border-box;
+}
+
+/* La pagina entera */
+body {
+    margin: 0;
+    /* sin el margen que pone el navegador */
+    font-family: "Rubik", Arial, sans-serif;
+    /* la fuente; si no carga, Arial */
+    background-color: var(--crema);
+    /* fondo crema */
+    color: var(--tinta);
+    /* color del texto */
+    line-height: 1.5;
+    /* espacio entre lineas */
+}
+
+/* contenedor: centra el contenido con un ancho maximo */
+.contenedor {
+    max-width: 1140px;
+    /* ancho maximo */
+    margin: 0 auto;
+    /* auto a los lados = centrado */
+    padding: 16px;
+    /* relleno */
+}
+
+/* Los titulos (selectores agrupados) */
+h1,
+h2,
+h3 {
+    color: var(--azul);
+    font-weight: 700;
+    margin-top: 0;
+}
+
+/* --- El encabezado --- */
+.encabezado {
+    background-color: var(--azul);
+    /* fondo azul */
+    border-bottom: 6px solid var(--naranja);
+    /* franja naranja abajo */
+    margin-bottom: 24px;
+    /* espacio debajo */
+    padding: 24px;
+    /* relleno */
+    border-radius: var(--radio);
+    /* esquinas redondeadas */
+    box-shadow: var(--sombra);
+    /* sombra */
+}
+
+/* El titulo y el parrafo dentro del encabezado (selector descendiente) */
+.encabezado h1 {
+    color: white;
+    margin-bottom: 4px;
+}
+
+.encabezado p {
+    color: #E6EEF6;
+}
+
+/* La marca, arriba del titulo */
+.marca {
+    display: inline-block;
+    color: var(--naranja);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+
+/* --- El menu con Flexbox --- */
+.menu {
+    display: flex;
+    /* los enlaces en fila */
+    flex-wrap: wrap;
+    /* si no caben, pasan a otra linea */
+    gap: 8px;
+    /* espacio entre enlaces */
+}
+
+/* Los enlaces del menu (selector hijo) */
+.menu>a {
+    color: white;
+    text-decoration: none;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    text-align: center;
+    padding: 6px 16px;
+    border-radius: 999px;
+    /* forma de pildora */
+    transition: background-color 0.3s, color 0.3s;
+    /* cambio suave */
+}
+
+/* Con el mouse encima */
+.menu>a:hover {
+    background-color: white;
+    color: var(--azul);
+}
+
+/* La pagina en la que se esta */
+.menu>a.actual {
+    background-color: var(--naranja);
+    border-color: var(--naranja);
+    color: var(--tinta);
+}
+
+/* --- La introduccion de la portada --- */
+.intro {
+    background-color: white;
+    padding: 18px 24px;
+    margin-bottom: 24px;
+    border-left: 6px solid var(--naranja);
+    border-radius: var(--radio);
+}
+
+/* --- Las tres cifras en una rejilla (Grid) --- */
+.datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 columnas iguales */
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.dato {
+    background-color: var(--azul);
+    color: white;
+    text-align: center;
+    padding: 18px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin: 0;
+}
+
+/* La segunda cifra, en naranja */
+.dato:nth-child(2) {
+    background-color: var(--naranja);
+    color: var(--tinta);
+}
+
+.dato strong {
+    display: block;
+    font-size: 2rem;
+}
+
+/* --- Las tarjetas en una rejilla (Grid) --- */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* computador: 3 por fila */
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.tarjeta {
+    background-color: white;
+    border: 1px solid var(--celeste);
+    padding: 18px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    transition: transform 0.3s, box-shadow 0.3s;
+    /* sube con suavidad */
+}
+
+/* Con el mouse encima, la tarjeta sube y su sombra crece */
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(18, 53, 91, 0.22);
+}
+
+.tarjeta h3 {
+    font-size: 1.15rem;
+    margin-top: 8px;
+}
+
+/* La etiqueta de la categoria */
+.categoria {
+    display: inline-block;
+    background-color: var(--celeste);
+    color: var(--azul);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 999px;
+}
+
+.precio {
+    color: var(--azul);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.ahorro {
+    color: var(--verde);
+    font-weight: 700;
+}
+
+/* --- Los filtros y el buscador con Flexbox --- */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filtro {
+    font: inherit;
+    /* la misma fuente de la pagina */
+    cursor: pointer;
+    /* manito al pasar el mouse */
+    border: 2px solid var(--azul);
+    background-color: white;
+    color: var(--azul);
+    padding: 6px 16px;
+    border-radius: 999px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Con el mouse encima o elegido */
+.filtro:hover,
+.filtro.activo {
+    background-color: var(--azul);
+    color: white;
+}
+
+/* El buscador, al final de la fila */
+.buscador {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* El campo de busqueda (selector de atributo) */
+input[type="search"] {
+    font: inherit;
+    border: 2px solid var(--celeste);
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+input[type="search"]:focus {
+    border-color: var(--naranja);
+    outline: none;
+}
+
+/* --- El catalogo: productos a la izquierda y carrito a la derecha (Grid) --- */
+.catalogo {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.carrito {
+    background-color: white;
+    border: 2px solid var(--naranja);
+    padding: 18px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    position: sticky;
+    /* se queda visible al bajar */
+    top: 16px;
+}
+
+.carrito h2 {
+    font-size: 1.3rem;
+}
+
+.lista-carrito {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-carrito li {
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* Las filas impares con fondo (efecto cebra) */
+.lista-carrito li:nth-child(odd) {
+    background-color: var(--crema);
+}
+
+.total {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* --- Botones y campos (antes eran de Bootstrap) --- */
+.boton {
+    font: inherit;
+    display: inline-block;
+    /* acepta relleno y margen (tambien en un enlace) */
+    text-decoration: none;
+    /* sin subrayado cuando es un enlace */
+    cursor: pointer;
+    background-color: var(--azul);
+    color: white;
+    border: 2px solid var(--azul);
+    padding: 6px 16px;
+    border-radius: 8px;
+    margin: 4px 4px 4px 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.boton:hover {
+    background-color: var(--naranja);
+    border-color: var(--naranja);
+    color: var(--tinta);
+}
+
+/* disabled = mientras se guarda, el boton se ve apagado */
+.boton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.boton-secundario {
+    background-color: white;
+    color: var(--azul);
+}
+
+.boton-peligro {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+/* Los campos de los formularios */
+.campo {
+    font: inherit;
+    display: block;
+    width: 100%;
+    padding: 6px 10px;
+    margin: 4px 0 12px;
+    border: 2px solid var(--celeste);
+    border-radius: 8px;
+}
+
+.campo:focus {
+    border-color: var(--naranja);
+    outline: none;
+}
+
+label {
+    font-weight: 500;
+}
+
+/* --- Los mensajes --- */
+.aviso {
+    background-color: #E7F5F1;
+    border-left: 6px solid var(--verde);
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+.error {
+    background-color: #FCECEA;
+    border-left: 6px solid var(--rojo);
+    color: var(--rojo);
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+/* --- La pagina de administracion --- */
+.panel {
+    background-color: white;
+    border: 1px solid var(--celeste);
+    padding: 24px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    margin-bottom: 24px;
+}
+
+/* El formulario en dos columnas (Grid) */
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+}
+
+/* La tabla de productos y la de pedidos */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    /* une los bordes de las celdas */
+}
+
+.tabla th {
+    background-color: var(--azul);
+    color: white;
+    text-align: left;
+    padding: 8px;
+}
+
+.tabla td {
+    border-bottom: 1px solid var(--celeste);
+    padding: 8px;
+}
+
+/* La tabla puede ser mas ancha que el celular: se desplaza de lado */
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+/* --- El pie de pagina --- */
+.pie {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--celeste);
+    color: #52606D;
+    font-size: 0.9rem;
+}
+
+/* --- DISENO RESPONSIVO con media queries --- */
+
+/* Tablet (992 px o menos): 2 tarjetas por fila y el carrito debajo */
+@media (max-width: 992px) {
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .catalogo {
+        grid-template-columns: 1fr;
+    }
+
+    .carrito {
+        position: static;
+    }
+}
+
+/* Celular (576 px o menos): todo en una columna */
+@media (max-width: 576px) {
+    .menu {
+        flex-direction: column;
+        /* el menu en columna */
+    }
+
+    .tarjetas,
+    .datos,
+    .formulario {
+        grid-template-columns: 1fr;
+        /* una por fila */
+    }
+
+    .buscador {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .encabezado {
+        padding: 16px;
+    }
+}

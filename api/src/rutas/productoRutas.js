@@ -19,8 +19,7 @@ rutas.get("/", (req, res) => {
     // Si mandaron una categoria que no existe, la peticion esta mal: 400
     if (categoria && !servicio.CATEGORIAS.includes(categoria)) {
         return res.status(400).json({
-            errores: [`La categoria debe ser una de estas:
-${servicio.CATEGORIAS.join(", ")}.`]
+            errores: [`La categoria debe ser una de estas: ${servicio.CATEGORIAS.join(", ")}.`]
         });
     }
     // res.json: responde con los datos en JSON. Codigo 200 por defecto
