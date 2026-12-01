@@ -1,0 +1,104 @@
+### Pruebas de la API de EcoEnergetic
+### Se ejecutan con la extension REST Client de VS Code:
+### clic en "Send Request", encima de cada peticion.
+### Antes, la API debe estar prendida (npm run dev en la carpeta api).
+
+### 1. La API esta viva (200)
+GET http://localhost:3001/
+
+### 2. Todos los productos (200): los 10
+GET http://localhost:3001/api/productos
+
+### 3. Filtro por categoria (200): solo los 2 de energia solar
+GET http://localhost:3001/api/productos?categoria=solar
+
+### 4. ERROR 400: una categoria que no existe
+GET http://localhost:3001/api/productos?categoria=juguetes
+
+### 5. Un producto: el 1, el bombillo (200)
+GET http://localhost:3001/api/productos/1
+
+### 6. ERROR 404: un producto que no existe
+GET http://localhost:3001/api/productos/999
+
+### 7. Crear un producto (201)
+POST http://localhost:3001/api/productos
+Content-Type: application/json
+
+{
+    "nombre": "Bombillo LED inteligente 9 W",
+    "categoria": "iluminacion",
+    "precio": 35000,
+    "wattsAntes": 60,
+    "wattsDespues": 9,
+    "horasDia": 6
+}
+
+### 8. ERROR 400: datos malos (sin nombre, categoria inventada, precio negativo)
+POST http://localhost:3001/api/productos
+Content-Type: application/json
+
+{
+    "nombre": "",
+    "categoria": "juguetes",
+    "precio": -500,
+    "wattsAntes": 60,
+    "wattsDespues": 90,
+    "horasDia": 30
+}
+
+### 9. Modificar el producto 11 (200). Cambian el nombre y el precio
+PUT http://localhost:3001/api/productos/11
+Content-Type: application/json
+
+{
+    "nombre": "Bombillo LED inteligente 9 W con WiFi",
+    "categoria": "iluminacion",
+    "precio": 42000,
+    "wattsAntes": 60,
+    "wattsDespues": 9,
+    "horasDia": 6
+}
+
+### 10. ERROR 404: modificar un producto que no existe
+PUT http://localhost:3001/api/productos/999
+Content-Type: application/json
+
+{
+    "nombre": "No existe",
+    "categoria": "cocina",
+    "precio": 1000,
+    "wattsAntes": 10,
+    "wattsDespues": 5,
+    "horasDia": 1
+}
+
+### 11. Borrar el producto 11 (200)
+DELETE http://localhost:3001/api/productos/11
+
+### 12. ERROR 404: borrar otra vez el mismo producto
+DELETE http://localhost:3001/api/productos/11
+
+### 13. Guardar un pedido (201): 2 bombillos y 1 calentador solar
+POST http://localhost:3001/api/pedidos
+Content-Type: application/json
+
+{
+    "cliente": "Ana Perez",
+    "items": [
+        { "id": 1, "cantidad": 2 },
+        { "id": 9, "cantidad": 1 }
+    ]
+}
+
+### 14. ERROR 400: un pedido sin cliente y sin productos
+POST http://localhost:3001/api/pedidos
+Content-Type: application/json
+
+{
+    "cliente": "",
+    "items": []
+}
+
+### 15. Todos los pedidos (200)
+GET http://localhost:3001/api/pedidos
